@@ -6,6 +6,7 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { generalLimiter } from './middleware/rateLimiter.js';
 import authRoutes from './routes/auth.js';
 import walletRoutes from './routes/wallet.js';
+import marketRoutes from './routes/market.js'
 
 export function createApp() {
 
@@ -22,6 +23,7 @@ export function createApp() {
     app.use('/api', generalLimiter);
     app.use('/api/auth', authRoutes);
     app.use('/api/wallet', walletRoutes);
+    app.use('/api/market', marketRoutes)
     app.use(notFoundHandler);
     app.use(errorHandler);
 

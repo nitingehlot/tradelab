@@ -7,7 +7,6 @@ import { SYMBOLS } from '../config/env.js';
 import { snapshotForClients } from '../services/marketCache.js';
 
 
-
 const router = Router();
 
 router.get('/prices', (_req, res) => res.json({ prices: snapshotForClients() }))
