@@ -8,6 +8,16 @@ import {
   startMarketCache,
 } from "./services/marketCache.js";
 import { startPriceCollector } from "./services/priceCollector.js";
+import { startWorker } from './services/worker.js';
+import { startScheduler } from './services/scheduler.js';
+import { handlers } from './services/handlers.js';
+
+
+// after the collector line:
+if (isTrue(env.RUN_WORKERS)) {
+startWorker(handlers);
+startScheduler();
+}
 
 await connectDb();
 const server = http.createServer(createApp());
